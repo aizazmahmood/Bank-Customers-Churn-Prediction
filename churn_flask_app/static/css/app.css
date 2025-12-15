@@ -1,0 +1,280 @@
+:root{
+  color-scheme: dark;
+
+  --bg0:#070a12;
+  --bg1:#0b1220;
+
+  --cardA: rgba(255,255,255,.065);
+  --cardB: rgba(255,255,255,.040);
+  --border: rgba(255,255,255,.10);
+
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.66);
+  --muted2: rgba(255,255,255,.52);
+
+  --shadow: 0 16px 44px rgba(0,0,0,.45);
+
+  --r: 18px;
+  --r2: 14px;
+
+  --primary:#4f8cff;
+  --primary2:#3e74f0;
+}
+
+html, body{ height:100%; }
+
+body{
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans";
+  color: var(--text);
+
+  /* prettier + smoother background (no weird bands while scrolling) */
+  background:
+    radial-gradient(1200px 900px at 12% -10%, rgba(79,140,255,.22), transparent 60%),
+    radial-gradient(900px 700px at 110% 10%, rgba(87,209,139,.14), transparent 60%),
+    radial-gradient(900px 650px at 60% 120%, rgba(255,211,106,.08), transparent 55%),
+    linear-gradient(180deg, var(--bg1) 0%, var(--bg0) 100%);
+  background-attachment: fixed;
+}
+
+/* Navbar */
+.app-nav{
+  border-bottom: 1px solid var(--border);
+  background: rgba(7,10,18,.55);
+  backdrop-filter: blur(12px);
+}
+
+.navbar .navbar-brand{ color: var(--text); }
+
+.app-badge{
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(79,140,255,.16);
+  border: 1px solid rgba(79,140,255,.26);
+  color: var(--text);
+}
+
+.app-link{
+  color: var(--muted) !important;
+  padding: .45rem .70rem;
+  border-radius: 12px;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+  border: 1px solid transparent;
+}
+
+.app-link:hover{
+  color: var(--text) !important;
+  background: rgba(255,255,255,.06);
+  border-color: rgba(255,255,255,.08);
+}
+
+.app-link.active{
+  color: var(--text) !important;
+  background: rgba(79,140,255,.14);
+  border-color: rgba(79,140,255,.26);
+}
+
+/* Cards */
+.app-card{
+  background: linear-gradient(180deg, var(--cardA), var(--cardB));
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+}
+
+.app-card .card-body{ padding: 22px; }
+
+/* Typography helpers */
+.page-title{
+  font-size: 1.20rem;
+  font-weight: 780;
+  letter-spacing: .2px;
+  margin: 0;
+}
+
+.subtle{ color: var(--muted) !important; }
+
+.section-title{
+  font-size: .78rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.58);
+  margin-bottom: .75rem;
+}
+
+/* Icon pills + section headers */
+.icon-pill{
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.92);
+}
+.icon-pill.sm{ width: 34px; height: 34px; border-radius: 12px; }
+
+.section-head{
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  margin-bottom:.75rem;
+}
+.section-head__title{ font-weight: 820; letter-spacing:.2px; }
+.section-head__sub{ font-size:.86rem; color: var(--muted); }
+
+/* Form controls (fix white dropdowns + invisible text) */
+.form-label{
+  color: rgba(255,255,255,.72);
+  font-weight: 650;
+  font-size: .9rem;
+  margin-bottom: .35rem;
+}
+
+.form-control,
+.form-select{
+  background-color: rgba(255,255,255,.06) !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  color: rgba(255,255,255,.92) !important;
+  border-radius: var(--r2);
+  padding: .70rem .85rem;
+}
+
+.form-control::placeholder{ color: rgba(255,255,255,.45) !important; }
+
+.form-control:focus,
+.form-select:focus{
+  border-color: rgba(79,140,255,.65) !important;
+  box-shadow: 0 0 0 .22rem rgba(79,140,255,.22) !important;
+  outline: none !important;
+}
+
+/* dropdown list colors */
+.form-select option{
+  background-color: #0b1220;
+  color: rgba(255,255,255,.92);
+}
+
+.form-text{
+  color: rgba(255,255,255,.55);
+}
+
+/* Buttons */
+.btn{
+  border-radius: 12px;
+  font-weight: 750;
+  padding: .62rem .95rem;
+}
+
+.btn-primary{
+  background: linear-gradient(180deg, var(--primary), var(--primary2));
+  border-color: rgba(79,140,255,.92);
+  color: #06101f;
+}
+
+.btn-outline-secondary{
+  border-color: rgba(255,255,255,.16);
+  color: rgba(255,255,255,.88);
+}
+
+.btn-outline-secondary:hover{
+  background: rgba(255,255,255,.07);
+  border-color: rgba(255,255,255,.22);
+  color: rgba(255,255,255,.92);
+}
+
+/* Alerts */
+.alert{
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.05);
+  color: rgba(255,255,255,.92);
+}
+
+.alert .text-muted{ color: var(--muted) !important; }
+
+/* Progress */
+.progress{
+  height: 10px;
+  background: rgba(255,255,255,.08);
+  border-radius: 999px;
+}
+.progress-bar{ border-radius: 999px; }
+
+/* Key-value blocks */
+.kv{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .70rem .85rem;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 14px;
+  background: rgba(255,255,255,.04);
+}
+
+.kv .k{ color: var(--muted); }
+.kv .v{ color: rgba(255,255,255,.92); font-weight: 650; }
+
+/* Risk badges */
+.badge{ font-weight: 780; letter-spacing: .2px; }
+
+.text-bg-danger{ background: rgba(255,107,107,.92) !important; color:#190709 !important; }
+.text-bg-warning{ background: rgba(255,211,106,.92) !important; color:#1a1200 !important; }
+.text-bg-success{ background: rgba(87,209,139,.92) !important; color:#07160d !important; }
+
+/* Table (Batch page) */
+.table{
+  --bs-table-bg: transparent;
+  --bs-table-color: rgba(255,255,255,.90);
+  --bs-table-border-color: rgba(255,255,255,.10);
+}
+.table thead th{ color: rgba(255,255,255,.78); }
+.table-striped > tbody > tr:nth-of-type(odd) > *{
+  --bs-table-bg-type: rgba(255,255,255,.04);
+}
+
+/* Donut gauge */
+.prob-ring{
+  width: 140px;
+  height: 140px;
+  border-radius: 999px;
+  background:
+    conic-gradient(
+      rgba(79,140,255,.95) calc(var(--p) * 1%),
+      rgba(255, 255, 255, .12) 0
+    );
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: var(--shadow);
+}
+
+.prob-ring__inner{
+  width: 108px;
+  height: 108px;
+  border-radius: 999px;
+  background: rgba(7,10,18,.65);
+  border: 1px solid rgba(255,255,255,.10);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: .5rem;
+}
+
+.prob-ring__value{
+  font-size: 1.25rem;
+  font-weight: 860;
+  line-height: 1.1;
+  color: rgba(255,255,255,.95);
+}
+
+.prob-ring__label{
+  font-size: .72rem;
+  color: rgba(255,255,255,.65);
+}

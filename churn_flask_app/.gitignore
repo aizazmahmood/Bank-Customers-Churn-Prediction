@@ -1,0 +1,12 @@
+
+### `churn_flask_app/.gitignore`
+```txt
+__pycache__/
+.venv/
+.env
+*.pyc
+.DS_Store
+uploads/
+runs/
+artifacts/*.joblib
+artifacts/*.keras

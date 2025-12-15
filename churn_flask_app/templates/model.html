@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex align-items-start justify-content-between gap-2 mb-3">
+  <div>
+    <h1 class="page-title mb-1">Model information</h1>
+    <div class="subtle small">Loaded from <code>artifacts/meta.json</code></div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card app-card h-100">
+      <div class="card-body">
+        <div class="subtle small mb-1">Final model</div>
+        <div class="h5 mb-3">{{ meta.model_name }} <span class="subtle small">({{ meta.model_kind }})</span></div>
+
+        <div class="kv mb-2">
+          <div class="k">Threshold</div>
+          <div class="v">{{ meta.best_threshold }}</div>
+        </div>
+
+        <div class="kv mb-2">
+          <div class="k">Selection rule</div>
+          <div class="v">{{ meta.selection_rule }}</div>
+        </div>
+
+        <div class="kv mb-2">
+          <div class="k">Model file</div>
+          <div class="v"><code>{{ meta.model_file }}</code></div>
+        </div>
+
+        <div class="kv mb-2">
+          <div class="k">Preprocessor file</div>
+          <div class="v"><code>{{ meta.preprocessor_file }}</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card app-card h-100">
+      <div class="card-body">
+        <div class="section-title">Features after preprocessing</div>
+
+        <div class="d-flex flex-wrap gap-2">
+          {% for f in meta.feature_names_after_preprocess %}
+            <span class="badge text-bg-light border">{{ f }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

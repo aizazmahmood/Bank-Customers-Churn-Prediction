@@ -1,0 +1,75 @@
+:root{
+  --card-radius: 14px;
+}
+
+body{
+  background: #0b0f14;
+  color: #e9eef5;
+}
+
+.card{
+  border-radius: var(--card-radius);
+  background: #0f1620;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.table{
+  color: #e9eef5;
+}
+
+.table thead th{
+  color: #c9d5e6;
+}
+
+.text-muted{
+  color: rgba(233,238,245,0.65) !important;
+}
+
+.section-title{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  margin-bottom: 10px;
+}
+
+.section-title i{
+  font-size: 20px;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+.kv{
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.02);
+}
+
+.kv .k{
+  font-size: 12px;
+}
+
+.kv .v{
+  font-size: 14px;
+}
+
+.form-control, .form-select{
+  background: #0b1018;
+  border: 1px solid rgba(255,255,255,0.10);
+  color: #e9eef5;
+}
+
+.form-control:focus, .form-select:focus{
+  background: #0b1018;
+  color: #e9eef5;
+  border-color: rgba(255,255,255,0.18);
+  box-shadow: none;
+}
+
+.alert{
+  border-radius: 12px;
+}
+
+.btn{
+  border-radius: 12px;
+}

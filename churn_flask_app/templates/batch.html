@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex flex-column flex-md-row align-items-start justify-content-between gap-2 mb-3">
+  <div>
+    <h1 class="page-title mb-1">Batch prediction (CSV)</h1>
+    <div class="subtle small">
+      Upload a CSV containing the original input columns. The app will append churn probability and prediction.
+    </div>
+  </div>
+</div>
+
+<div class="card app-card">
+  <div class="card-body">
+    <form method="POST" enctype="multipart/form-data" class="row g-3">
+      <div class="col-md-8">
+        <input class="form-control" type="file" name="file" accept=".csv" required>
+        <div class="form-text">
+          Required columns: CreditScore, Geography, Gender, Age, Tenure, Balance, NumOfProducts, HasCrCard, IsActiveMember, EstimatedSalary
+        </div>
+      </div>
+      <div class="col-md-4 d-grid">
+        <button class="btn btn-primary" type="submit">
+          <i class="bi bi-rocket-takeoff me-1"></i>Run batch
+        </button>
+      </div>
+    </form>
+
+    {% if out_file %}
+      <div class="alert mt-4 mb-2">
+        <div class="d-flex flex-column flex-md-row align-items-start justify-content-between gap-2">
+          <div>
+            <div class="fw-semibold">Batch completed</div>
+            <div class="small subtle">Preview below. Download full results as CSV.</div>
+          </div>
+          <a class="btn btn-outline-secondary" href="{{ url_for('download', filename=out_file) }}">
+            <i class="bi bi-download me-1"></i>Download results
+          </a>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if table %}
+      <div class="table-responsive mt-3">
+        <table class="table table-sm table-striped align-middle">
+          <thead>
+            <tr>
+              {% for col in table[0].keys() %}
+                <th>{{ col }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in table %}
+              <tr>
+                {% for col, val in row.items() %}
+                  <td>{{ val }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

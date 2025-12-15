@@ -1,0 +1,24 @@
+{
+  "model_name": "MLP_B",
+  "model_kind": "keras",
+  "model_file": "model.keras",
+  "preprocessor_file": "preprocessor.joblib",
+  "best_threshold": 0.5599999999999999,
+  "feature_names_after_preprocess": [
+    "CreditScore",
+    "Age",
+    "Tenure",
+    "Balance",
+    "NumOfProducts",
+    "HasCrCard",
+    "IsActiveMember",
+    "EstimatedSalary",
+    "BalanceIsZero",
+    "Geography_France",
+    "Geography_Germany",
+    "Geography_Spain",
+    "Gender_Female",
+    "Gender_Male"
+  ],
+  "selection_rule": "We select final model by VAL ROC-AUC (primary) and VAL F1 (secondary)"
+}

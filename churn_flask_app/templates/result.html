@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% set will_leave = 1 if r.prediction == 1 else 0 %}
+{% set decision_title = "Customer will likely LEAVE" if will_leave else "Customer will likely STAY" %}
+{% set decision_sub = "Exited = 1" if will_leave else "Exited = 0" %}
+{% set prob_pct = (r.probability * 100) %}
+{% set thr_pct = (r.threshold * 100) %}
+
+<div class="d-flex flex-column flex-md-row align-items-start justify-content-between gap-2 mb-3">
+  <div>
+    <h1 class="page-title mb-1">Prediction result — {{ "LEAVE" if will_leave else "STAY" }}</h1>
+    <div class="subtle small">
+      Run ID: <code>{{ r.id }}</code> | {{ r.created_at }}
+    </div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">
+      <i class="bi bi-arrow-left me-1"></i>New prediction
+    </a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('model_info') }}">
+      <i class="bi bi-cpu me-1"></i>Model info
+    </a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- LEFT -->
+  <div class="col-lg-5">
+    <div class="card app-card">
+      <div class="card-body">
+        <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+          <div>
+            <div class="subtle small mb-1">Decision</div>
+            <div class="h4 mb-1">{{ decision_title }}</div>
+            <div class="small text-muted">{{ decision_sub }} (threshold-based)</div>
+          </div>
+
+          <div class="badge rounded-pill px-3 py-2
+            {% if r.risk_level == 'High' %} text-bg-danger
+            {% elif r.risk_level == 'Medium' %} text-bg-warning
+            {% else %} text-bg-success
+            {% endif %}
+          ">
+            {{ r.risk_level }} risk
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+          <div class="prob-ring" style="--p: {{ prob_pct | round(1) }};">
+            <div class="prob-ring__inner">
+              <div class="prob-ring__value">{{ prob_pct | round(2) }}%</div>
+              <div class="prob-ring__label">Churn probability</div>
+            </div>
+          </div>
+
+          <div class="flex-grow-1">
+            <div class="small subtle">Threshold: {{ r.threshold | round(2) }} ({{ thr_pct | round(1) }}%)</div>
+            <div class="progress mt-2" role="progressbar"
+                 aria-valuenow="{{ prob_pct | round(0) }}"
+                 aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar" style="width: {{ prob_pct | round(0) }}%"></div>
+            </div>
+
+            <div class="small text-muted mt-2">
+              Decision rule: probability {{ ">=" if will_leave else "<" }} threshold
+            </div>
+          </div>
+        </div>
+
+        <div class="alert {% if will_leave %}alert-danger{% else %}alert-success{% endif %} border mb-3">
+          <div class="d-flex gap-2">
+            <i class="bi bi-flag"></i>
+            <div>
+              <div class="fw-semibold">
+                {% if will_leave %}
+                  Likely to churn (Customer leaving)
+                {% else %}
+                  Likely to stay (Customer retained)
+                {% endif %}
+              </div>
+              <div class="small text-muted">
+                Model output is probability; class is assigned using the chosen threshold.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert border mb-0">
+          <div class="d-flex gap-2">
+            <i class="bi bi-info-circle"></i>
+            <div>
+              <div class="fw-semibold">Note</div>
+              <div class="small text-muted">BalanceIsZero is derived automatically from Balance.</div>
+            </div>
+          </div>
+        </div>
+
+        {% if meta %}
+          <div class="mt-4 small text-muted">
+            <div><span class="fw-semibold">Final model:</span> {{ meta.model_name }} ({{ meta.model_kind }})</div>
+            <div><span class="fw-semibold">Selection rule:</span> {{ meta.selection_rule }}</div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="col-lg-7">
+    <div class="card app-card">
+      <div class="card-body">
+        <div class="section-title">Inputs used</div>
+
+        <div class="row g-2 small">
+          {% for k, v in r.input.items() %}
+            <div class="col-md-6">
+              <div class="kv">
+                <div class="k">
+                  {% if labels %}{{ labels.get(k, k) }}{% else %}{{ k }}{% endif %}
+                </div>
+                <div class="v">{{ v }}</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <hr class="my-4" style="border-color: rgba(255,255,255,.08);">
+
+        <div class="section-title">Recommended actions</div>
+
+        <ul class="small text-muted mb-0">
+          {% if r.risk_level == 'High' %}
+            <li>Retention priority: targeted offer and proactive contact.</li>
+            <li>Increase engagement: push active membership and relevant products.</li>
+            <li>Short follow-up cycle: within 7 days.</li>
+          {% elif r.risk_level == 'Medium' %}
+            <li>Light retention: personalized message and small incentive.</li>
+            <li>Monitor monthly for risk movement.</li>
+          {% else %}
+            <li>Maintain experience: loyalty and regular communication.</li>
+            <li>Low urgency: quarterly check.</li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
